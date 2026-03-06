@@ -1,6 +1,6 @@
 {
     "name": "ai-xray",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Give your AI coding agent x-ray vision into any codebase.",
     "main": "dist/cli.js",
     "bin": {
@@ -18,7 +18,7 @@
         "context",
         "cli"
     ],
-    "author": "10iii",
+    "author": "10iii <zh@ngxil.in> (https://zha.ngxil.in)",
     "license": "MIT",
     "devDependencies": {
         "@types/node": "^20.0.0",

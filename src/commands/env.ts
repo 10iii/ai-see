@@ -16,12 +16,117 @@ function execSafe(command: string, args: string[]): string | null {
     }
 }
 
+interface ShellInfo {
+    name: string;
+    path: string | null;
+    chain: string;
+    setEnv: string;
+    pathSep: string;
+    pitfalls: string[];
+}
+
+function detectShell(): ShellInfo {
+    const platform = process.platform;
+
+    // Check common shell env vars (order matters)
+    const shell = process.env.SHELL           // unix default
+        || process.env.PSModulePath && 'powershell'  // PowerShell sets this
+        || process.env.ComSpec                  // cmd.exe fallback
+        || '';
+
+    const shellLower = shell.toLowerCase();
+
+    // PowerShell detection (works on both Windows and Unix)
+    if (process.env.PSModulePath || shellLower.includes('pwsh') || shellLower.includes('powershell')) {
+        return {
+            name: shellLower.includes('pwsh') ? 'pwsh' : 'powershell',
+            path: shell === 'powershell' ? null : shell,
+            chain: ';',
+            setEnv: '$env:VAR="value"',
+            pathSep: '\\',
+            pitfalls: [
+                '`&&` does NOT work in PowerShell 5.x. Use `;` or `pwsh 7+`.',
+                'Use `$env:VAR` instead of `export VAR=` or `set VAR=`.',
+                'Backtick ` is the escape char, not backslash.',
+                'Single quotes are literal strings; double quotes allow interpolation.',
+            ]
+        };
+    }
+
+    if (shellLower.includes('fish')) {
+        return {
+            name: 'fish',
+            path: shell,
+            chain: '; and',
+            setEnv: 'set -x VAR value',
+            pathSep: '/',
+            pitfalls: [
+                '`&&` and `||` are NOT supported. Use `; and` / `; or`.',
+                'Use `set -x VAR value` instead of `export VAR=value`.',
+                'Subshells `$(...)` are not supported. Use `(command)` instead.',
+            ]
+        };
+    }
+
+    if (shellLower.includes('zsh')) {
+        return {
+            name: 'zsh',
+            path: shell,
+            chain: '&&',
+            setEnv: 'export VAR="value"',
+            pathSep: '/',
+            pitfalls: [
+                'Array indexing starts at 1, not 0 (unlike bash).',
+            ]
+        };
+    }
+
+    if (shellLower.includes('bash') || shellLower.includes('sh')) {
+        return {
+            name: shellLower.includes('bash') ? 'bash' : 'sh',
+            path: shell,
+            chain: '&&',
+            setEnv: 'export VAR="value"',
+            pathSep: '/',
+            pitfalls: []
+        };
+    }
+
+    // Windows cmd.exe
+    if (platform === 'win32' && (shellLower.includes('cmd') || !process.env.SHELL)) {
+        return {
+            name: 'cmd',
+            path: shell || 'C:\\Windows\\System32\\cmd.exe',
+            chain: '&&',
+            setEnv: 'set VAR=value',
+            pathSep: '\\',
+            pitfalls: [
+                'Use `set VAR=value` instead of `export`.',
+                'No native support for `$(...)` subshells.',
+                'Use `%VAR%` to expand env vars, not `$VAR`.',
+            ]
+        };
+    }
+
+    // Unknown fallback
+    return {
+        name: 'unknown',
+        path: shell || null,
+        chain: '&&',
+        setEnv: 'export VAR="value"',
+        pathSep: platform === 'win32' ? '\\' : '/',
+        pitfalls: ['Shell could not be detected. Assume POSIX-compatible.']
+    };
+}
+
 export function handleEnvCommand(): any {
     const cwd = process.cwd();
     const pkgPath = join(cwd, 'package.json');
 
     if (!existsSync(pkgPath)) {
         return {
+            os: { platform: process.platform, arch: process.arch },
+            shell: detectShell(),
             packageManager: null,
             node: { version: process.version, engines: undefined },
             frameworks: [],
@@ -109,6 +214,8 @@ export function handleEnvCommand(): any {
     }
 
     const result: any = {
+        os: { platform: process.platform, arch: process.arch },
+        shell: detectShell(),
         packageManager: pmInfo,
         node: nodeInfo,
         frameworks: detectedFrameworks,
