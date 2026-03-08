@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Entry point for ai-xray.
+ * Entry point for ai-see.
  * Parses raw `process.argv` and routes to command modules.
  */
 
@@ -26,31 +26,31 @@ async function main() {
 
     if (args.length === 0 || args[0] === 'help' || args.includes('--help') || args.includes('-h')) {
         outputSuccess({
-            _help: "ai-xray: Structured Context Gathering for AI Agents",
+            _help: "ai-see: Structured Context Gathering for AI Agents",
             commands: {
                 "scout": {
-                    usage: "ai-xray scout [--budget=N]",
+                    usage: "ai-see scout [--budget=N]",
                     desc: "One-shot comprehensive environment scan. Bundles env, tree, readmes, diffs."
                 },
                 "env": {
-                    usage: "ai-xray env",
+                    usage: "ai-see env",
                     desc: "Detect package manager, node version, frameworks, test setups."
                 },
                 "tree": {
-                    usage: "ai-xray tree [dir] [--depth=N] [--budget=N]",
+                    usage: "ai-see tree [dir] [--depth=N] [--budget=N]",
                     desc: "Explore directory structure with smart json compaction."
                 },
                 "read": {
-                    usage: "ai-xray read <file...> [--lines=N-M] [--keys=a,b] [--budget=N]",
+                    usage: "ai-see read <file...> [--lines=N-M] [--keys=a,b] [--budget=N]",
                     desc: "Extract exact files, specific line ranges, or json keys."
                 },
                 "diff": {
-                    usage: "ai-xray diff [--full] [--file=path]",
+                    usage: "ai-see diff [--full] [--file=path]",
                     desc: "Get git status, changed lines count, or full patch hunks."
                 },
                 "init": {
-                    usage: "ai-xray init [--format=cursorrules|claude|agents]",
-                    desc: "Auto-inject ai-xray usage instructions into project agent rules."
+                    usage: "ai-see init [--format=cursorrules|claude|agents]",
+                    desc: "Auto-inject ai-see usage instructions into project agent rules."
                 }
             },
             global_flags: {

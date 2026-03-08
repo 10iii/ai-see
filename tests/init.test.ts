@@ -30,7 +30,7 @@ describe('Init Command', () => {
         expect(mockWriteFileSync).toHaveBeenCalledTimes(1);
         // Check content includes the template
         const writtenContent = mockWriteFileSync.mock.calls[0][1];
-        expect(writtenContent).toContain('ai-xray');
+        expect(writtenContent).toContain('ai-see');
         expect(writtenContent).toContain('# AI Agent Rules');
     });
 
@@ -48,7 +48,7 @@ describe('Init Command', () => {
 
         const writtenContent = mockWriteFileSync.mock.calls[0][1];
         expect(writtenContent).toContain('# Existing Rules');
-        expect(writtenContent).toContain('ai-xray:start');
+        expect(writtenContent).toContain('ai-see:start');
     });
 
     it('should skip injection if marker already exists', () => {
@@ -57,7 +57,7 @@ describe('Init Command', () => {
             if (norm.endsWith('AGENTS.md')) return true;
             return false;
         });
-        mockReadFileSync.mockReturnValue('# Rules\n<!-- ai-xray:start -->\nstuff\n<!-- ai-xray:end -->');
+        mockReadFileSync.mockReturnValue('# Rules\n<!-- ai-see:start -->\nstuff\n<!-- ai-see:end -->');
 
         const result = handleInitCommand([]);
         expect(result.action).toBe('skipped');
@@ -136,7 +136,7 @@ describe('Init Command', () => {
         mockExistsSync.mockReturnValue(false);
 
         const result = handleInitCommand([]);
-        expect(result.marker).toBe('ai-xray:start');
+        expect(result.marker).toBe('ai-see:start');
     });
 
     it('should write UTF-8 encoded files', () => {
@@ -156,9 +156,9 @@ describe('Init Command', () => {
 
         handleInitCommand([]);
         const content = mockWriteFileSync.mock.calls[0][1];
-        expect(content).toContain('<!-- ai-xray:start -->');
-        expect(content).toContain('<!-- ai-xray:end -->');
-        expect(content).toContain('npx ai-xray scout --budget=2000');
-        expect(content).toContain('npx ai-xray diff --full');
+        expect(content).toContain('<!-- ai-see:start -->');
+        expect(content).toContain('<!-- ai-see:end -->');
+        expect(content).toContain('npx ai-see scout --budget=2000');
+        expect(content).toContain('npx ai-see diff --full');
     });
 });

@@ -1,5 +1,5 @@
 /**
- * Core output management for ai-xray.
+ * Core output management for ai-see.
  * Guarantees Machine-First protocol: Pure JSON on stdout, structured error on stderr.
  */
 

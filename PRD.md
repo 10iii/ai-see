@@ -1,4 +1,4 @@
-# ai-xray: X-Ray Vision for AI Coding Agents (PRD)
+# ai-see: X-Ray Vision for AI Coding Agents (PRD)
 
 > **版本:** v1.0 Revised
 > **日期:** 2026-03-06
@@ -9,7 +9,7 @@
 ## 1. 产品愿景
 
 当 AI Agent 接手一个陌生项目时，它面对的是一间漆黑的房间——不知道技术栈、不知道目录结构、不知道怎么跑测试。
-**`ai-xray` 就是那束穿透黑暗的 X 光。** 一条命令，瞬间看穿项目的骨骼结构。
+**`ai-see` 就是那束穿透黑暗的 X 光。** 一条命令，瞬间看穿项目的骨骼结构。
 
 - 不是 AI 助手（不帮你写代码）
 - 不是 DevTools（不面向人类）
@@ -51,13 +51,13 @@
 ### 命令速查表
 
 ```
-ai-xray scout [--budget=N]                      一键全局侦察（env+tree+readme+rules+diff）
-ai-xray env                                     项目画像
-ai-xray tree [dir] [--depth=N] [--budget=N]     目录结构透视
-ai-xray read <file...> [--lines=N-M] [--keys=a,b] [--budget=N]  精准文件读取
-ai-xray diff [--full] [--file=path]              Git 变更摘要
-ai-xray init [--format=cursorrules|claude|agents] 注入/生成 AI rules 文件
-ai-xray help                                    获取专为 AI 设计的 JSON 格式命令指南
+ai-see scout [--budget=N]                      一键全局侦察（env+tree+readme+rules+diff）
+ai-see env                                     项目画像
+ai-see tree [dir] [--depth=N] [--budget=N]     目录结构透视
+ai-see read <file...> [--lines=N-M] [--keys=a,b] [--budget=N]  精准文件读取
+ai-see diff [--full] [--file=path]              Git 变更摘要
+ai-see init [--format=cursorrules|claude|agents] 注入/生成 AI rules 文件
+ai-see help                                    获取专为 AI 设计的 JSON 格式命令指南
 ```
 
 通用参数：
@@ -66,18 +66,18 @@ ai-xray help                                    获取专为 AI 设计的 JSON �
 
 ---
 
-### 4.1⭐ `ai-xray help` — AI 专用使用指南
+### 4.1⭐ `ai-see help` — AI 专用使用指南
 
 **场景：** AI Agent 或大模型在调用工具发生错误，或者忘记具体参数时执行的自我修复制导。
 
 ```bash
-ai-xray help
+ai-see help
 ```
 
-**Output：** （不同于传统人类易读的 `--help` 文本流，`ai-xray help` 返回纯结构的 JSON）
+**Output：** （不同于传统人类易读的 `--help` 文本流，`ai-see help` 返回纯结构的 JSON）
 ```json
 {
-  "_help": "ai-xray: Structured Context Gathering for AI Agents",
+  "_help": "ai-see: Structured Context Gathering for AI Agents",
   "commands": {
     "scout": { "usage": "...", "desc": "..." },
     "tree": { "usage": "...", "desc": "..." }
@@ -90,7 +90,7 @@ ai-xray help
 
 ---
 
-### 4.2 ⭐ `ai-xray scout` — 一键全局侦察
+### 4.2 ⭐ `ai-see scout` — 一键全局侦察
 
 **这是 README 里第一个展示的命令，也是使用频率最高的命令。**
 
@@ -159,12 +159,12 @@ ai-xray help
 
 ---
 
-### 4.2 `ai-xray env` — 项目画像
+### 4.2 `ai-see env` — 项目画像
 
 **场景：** 只需要技术栈信息，不需要目录结构。
 
 ```bash
-ai-xray env
+ai-see env
 ```
 
 ```json
@@ -192,20 +192,20 @@ ai-xray env
   "git": {
     "branch": "main",
     "hasUncommitted": true,
-    "remoteUrl": "https://github.com/10iii/ai-xray.git"
+    "remoteUrl": "https://github.com/10iii/ai-see.git"
   }
 }
 ```
 
 ---
 
-### 4.3 `ai-xray tree` — 结构透视
+### 4.3 `ai-see tree` — 结构透视
 
 ```bash
-ai-xray tree                     # 整个项目，默认 depth=3
-ai-xray tree src/                # 只看 src
-ai-xray tree --depth=1           # 只看第一层
-ai-xray tree --budget=300        # Token 预算限制
+ai-see tree                     # 整个项目，默认 depth=3
+ai-see tree src/                # 只看 src
+ai-see tree --depth=1           # 只看第一层
+ai-see tree --budget=300        # Token 预算限制
 ```
 
 ```json
@@ -246,28 +246,28 @@ ai-xray tree --budget=300        # Token 预算限制
 
 ---
 
-### 4.4 `ai-xray read` — 精准文件读取
+### 4.4 `ai-see read` — 精准文件读取
 
 支持四种模式：
 
 **A. 读取整个文件**
 ```bash
-ai-xray read src/auth.ts
+ai-see read src/auth.ts
 ```
 
 **B. 读取特定行范围**（AI 通常从报错信息中知道行号）
 ```bash
-ai-xray read src/auth.ts --lines=40-65
+ai-see read src/auth.ts --lines=40-65
 ```
 
 **C. 从 JSON 提取特定键**
 ```bash
-ai-xray read package.json --keys=scripts,dependencies
+ai-see read package.json --keys=scripts,dependencies
 ```
 
 **D. 批量读取多文件**（一次调用替代多次，减少 Agent 轮次）
 ```bash
-ai-xray read src/auth.ts src/db.ts src/utils.ts --budget=2000
+ai-see read src/auth.ts src/db.ts src/utils.ts --budget=2000
 ```
 
 Output 示例（批量模式）：
@@ -283,12 +283,12 @@ Output 示例（批量模式）：
 
 ---
 
-### 4.5 `ai-xray diff` — 变更摘要
+### 4.5 `ai-see diff` — 变更摘要
 
 ```bash
-ai-xray diff                     # 默认：stat 模式
-ai-xray diff --full              # 含完整 diff 内容
-ai-xray diff --file=src/auth.ts  # 只看某个文件
+ai-see diff                     # 默认：stat 模式
+ai-see diff --full              # 含完整 diff 内容
+ai-see diff --file=src/auth.ts  # 只看某个文件
 ```
 
 **stat 模式输出：**
@@ -311,9 +311,9 @@ ai-xray diff --file=src/auth.ts  # 只看某个文件
 
 ---
 
-### 4.6 `ai-xray init` — 智能注入 AI Rules
+### 4.6 `ai-see init` — 智能注入 AI Rules
 
-**场景：** 让项目"AI-Ready"。在项目的 AI 规则文件中注入 ai-xray 的使用指南，使得后续任何 AI Agent 打开该项目时都会自动使用 ai-xray。
+**场景：** 让项目"AI-Ready"。在项目的 AI 规则文件中注入 ai-see 的使用指南，使得后续任何 AI Agent 打开该项目时都会自动使用 ai-see。
 
 **核心行为（零参数智能默认）：**
 
@@ -322,8 +322,8 @@ ai-xray diff --file=src/auth.ts  # 只看某个文件
    AGENTS.md > CLAUDE.md > .cursorrules > .github/copilot-instructions.md
 
 2. IF 找到了已有文件
-   THEN 将 ai-xray 使用指南注入到该文件末尾
-        （附加一个 <!-- ai-xray --> 标记，防止重复注入）
+   THEN 将 ai-see 使用指南注入到该文件末尾
+        （附加一个 <!-- ai-see --> 标记，防止重复注入）
    
 3. IF 没有找到任何已有文件
    THEN 创建 AGENTS.md（最通用的格式）
@@ -334,25 +334,25 @@ ai-xray diff --file=src/auth.ts  # 只看某个文件
 **注入的内容模板（自动根据当前项目技术栈定制）：**
 
 ```markdown
-<!-- ai-xray:start -->
-## Project Context Protocol (powered by ai-xray)
+<!-- ai-see:start -->
+## Project Context Protocol (powered by ai-see)
 
 Before modifying this project, gather context by running:
-  npx ai-xray scout --budget=2000
+  npx ai-see scout --budget=2000
 
 When debugging a failing test:
-  npx ai-xray read <file> --lines=<error-range>
+  npx ai-see read <file> --lines=<error-range>
 
 Before committing changes:
-  npx ai-xray diff --full
-<!-- ai-xray:end -->
+  npx ai-see diff --full
+<!-- ai-see:end -->
 ```
 
 **可选参数：**
 ```bash
-ai-xray init                          # 智能默认：找到就注入，没有就创建 AGENTS.md
-ai-xray init --format=claude          # 强制创建/注入 CLAUDE.md
-ai-xray init --format=cursorrules     # 强制创建/注入 .cursorrules
+ai-see init                          # 智能默认：找到就注入，没有就创建 AGENTS.md
+ai-see init --format=claude          # 强制创建/注入 CLAUDE.md
+ai-see init --format=cursorrules     # 强制创建/注入 .cursorrules
 ```
 
 **Output：**
@@ -361,11 +361,11 @@ ai-xray init --format=cursorrules     # 强制创建/注入 .cursorrules
   "action": "injected",
   "target": "AGENTS.md",
   "linesAdded": 12,
-  "marker": "ai-xray:start"
+  "marker": "ai-see:start"
 }
 ```
 
-**战略价值：** 这是 ai-xray 的**自我传播引擎**。用户运行 `ai-xray init` → 规则文件被提交到 Git → 其他开发者/AI 打开项目时读取规则 → 它们也开始用 `npx ai-xray` → 安装量自然增长。
+**战略价值：** 这是 ai-see 的**自我传播引擎**。用户运行 `ai-see init` → 规则文件被提交到 Git → 其他开发者/AI 打开项目时读取规则 → 它们也开始用 `npx ai-see` → 安装量自然增长。
 
 ---
 
@@ -373,8 +373,8 @@ ai-xray init --format=cursorrules     # 强制创建/注入 .cursorrules
 
 | 特性 | 描述 |
 |---|---|
-| **MCP 兼容** | 将 ai-xray 的命令暴露为 MCP Resources/Tools，使 Claude Desktop 等可原生调用 |
-| **AST 感知 read** | `ai-xray read src/auth.ts --symbol=login` 只返回某个函数体 |
+| **MCP 兼容** | 将 ai-see 的命令暴露为 MCP Resources/Tools，使 Claude Desktop 等可原生调用 |
+| **AST 感知 read** | `ai-see read src/auth.ts --symbol=login` 只返回某个函数体 |
 | **`search`** | 类 grep 但输出结构化 JSON（文件名 + 行号 + 上下文） |
 | **多语言** | 支持 Python (pip/poetry)、Go、Rust (cargo) 项目 |
 | **`run-test`** | 真正执行测试并提取精炼的失败摘要 |
@@ -389,9 +389,9 @@ ai-xray init --format=cursorrules     # 强制创建/注入 .cursorrules
 | **M2** | `read` + `diff` |
 | **M3** | `init` (self-propagation engine) |
 | **M4** | `--budget` Token 预算系统 |
-| **M5** | tsup 构建 → `ai-xray@1.0.0` 发布 |
+| **M5** | tsup 构建 → `ai-see@1.0.0` 发布 |
 
-M5 后进入**自我验证阶段**：用 ai-xray 自己去猎杀僵尸项目，根据实战体验反向优化 JSON 结构。
+M5 后进入**自我验证阶段**：用 ai-see 自己去猎杀僵尸项目，根据实战体验反向优化 JSON 结构。
 
 ---
 *PRD v1.0 Revised — 2026-03-06*

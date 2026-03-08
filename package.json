@@ -1,10 +1,10 @@
 {
-    "name": "ai-xray",
-    "version": "1.1.0",
+    "name": "ai-see",
+    "version": "1.0.0",
     "description": "Give your AI coding agent x-ray vision into any codebase.",
     "main": "dist/cli.js",
     "bin": {
-        "ai-xray": "dist/cli.js"
+        "ai-see": "dist/cli.js"
     },
     "scripts": {
         "dev": "tsup --watch",
@@ -19,6 +19,14 @@
         "cli"
     ],
     "author": "10iii <zh@ngxil.in> (https://zha.ngxil.in)",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/10iii/ai-see.git"
+    },
+    "homepage": "https://github.com/10iii/ai-see#readme",
+    "bugs": {
+        "url": "https://github.com/10iii/ai-see/issues"
+    },
     "license": "MIT",
     "devDependencies": {
         "@types/node": "^20.0.0",

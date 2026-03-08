@@ -12,18 +12,18 @@ export function handleInitCommand(args: string[]): any {
     const cwd = process.cwd();
 
     const injectTemplate = `
-<!-- ai-xray:start -->
-## Project Context Protocol (powered by ai-xray)
+<!-- ai-see:start -->
+## Project Context Protocol (powered by ai-see)
 
 Before modifying this project, gather context by running:
-  npx ai-xray scout --budget=2000
+  npx ai-see scout --budget=2000
 
 When debugging a failing test:
-  npx ai-xray read <file> --lines=<error-range>
+  npx ai-see read <file> --lines=<error-range>
 
 Before committing changes:
-  npx ai-xray diff --full
-<!-- ai-xray:end -->
+  npx ai-see diff --full
+<!-- ai-see:end -->
 `;
 
     const filesToSearch = [
@@ -56,7 +56,7 @@ Before committing changes:
 
     if (existsSync(targetPath)) {
         const existingContent = readFileSync(targetPath, 'utf-8');
-        if (existingContent.includes('<!-- ai-xray:start -->')) {
+        if (existingContent.includes('<!-- ai-see:start -->')) {
             return {
                 action: 'skipped',
                 target: targetFile,
@@ -77,6 +77,6 @@ Before committing changes:
         action,
         target: targetFile,
         linesAdded,
-        marker: 'ai-xray:start'
+        marker: 'ai-see:start'
     };
 }
